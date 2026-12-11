@@ -195,6 +195,7 @@ The chat overrides the default per message, and learns the vocabulary from `GET 
 - Reads settings from `LLMDriverConfiguration.settings` (decrypted per-field via `LLMConfigService::decodeSettings()`).
 - Dispatches on `finish_reason: tool_calls`; otherwise returns the text content.
 - Sends the effort level as a flat `reasoning_effort` — see [Effort levels](#effort-levels).
+- Inline reasoning tags (`<think>`, `<thinking>`, `<thought>`, vendor-namespaced forms such as `<mm:think>`, and a lone closing tag with no opening tag) are split out of content and of `reasoning_content`; a tail after a closing marker inside `reasoning_content` stays visible text. Tag-free text is preserved byte-identical. When a text turn returns empty content but reasoning blocks exist, the reasoning is promoted to visible text (logged as a warning) — except on `tool_calls` and truncated (`length`) finishes.
 
 Settings schema (`#[ToolSetting]` attributes on `app/Drivers/OpenAICompatibleDriver.php`): `api_key` (password), `base_url` (text), `model` (text), `temperature` (text), `effort` (text), `effort_levels` (textarea), `supports_effort` (toggle), `timeout` (text), plus the inherited `supports_image_input` (toggle) that `AbstractCompatibleDriver` declares. `context_window` and `max_tokens_output` are not settings-schema fields — they are columns on the `llm_driver_configurations` row.
 

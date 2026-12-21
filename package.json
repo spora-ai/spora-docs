@@ -25,7 +25,7 @@
   "dependencies": {
     "@vuepress/bundler-vite": "2.0.0-rc.30",
     "vuepress": "2.0.0-rc.30",
-    "vuepress-theme-plume": "1.0.0-rc.204"
+    "vuepress-theme-plume": "1.0.0-rc.205"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
@@ -38,6 +38,15 @@
     "vue-tsc": "^3.3.14"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
+  },
+  "overrides": {
+    "css-select": {
+      "css-what": "^8.1.0"
+    },
+    "cheerio-select": {
+      "css-what": "^8.1.0"
+    },
+    "katex": "^0.19.1"
   }
 }
